@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hospital Blood Donation Center - Available Donors</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Open+Sans&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Reset & base */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: "Open Sans", sans-serif;
+      background-color: #f7f9fb;
+      color: #333;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a {
+      text-decoration: none;
+      color: #d32f2f;
+      transition: color 0.3s ease;
+    }
+    a:hover,
+    a:focus {
+      color: #9a0000;
+      outline: none;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    /* Header */
+    header {
+      background-color: #d32f2f;
+      color: white;
+      padding: 30px 0;
+      text-align: center;
+      box-shadow: 0 4px 8px rgb(211 47 47 / 0.3);
+    }
+    header h1 {
+      margin: 0;
+      font-weight: 700;
+      font-size: 2.8rem;
+      letter-spacing: 1px;
+      font-family: "Montserrat", sans-serif;
+    }
+
+    /* Navigation */
+    nav {
+      background-color: #fff;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav .container {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 15px 0;
+      flex-wrap: wrap;
+    }
+    nav a {
+      font-weight: 600;
+      font-size: 1rem;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      border-radius: 4px;
+      color: #d32f2f;
+      border: 2px solid transparent;
+      display: inline-block;
+    }
+    nav a:hover,
+    nav a:focus {
+      background-color: #d32f2f;
+      color: #fff;
+      border-color: #b71c1c;
+      outline: none;
+    }
+
+    /* Section Titles */
+    h2.section-title {
+      font-size: 2.5rem;
+      color: #d32f2f;
+      text-align: center;
+      margin: 60px 0 30px;
+      font-weight: 700;
+      font-family: "Montserrat", sans-serif;
+      letter-spacing: 1px;
+    }
+
+    /* Search form */
+    .search-bar {
+      max-width: 600px;
+      margin: 0 auto 40px auto;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .search-bar select,
+    .search-bar input {
+      padding: 10px 12px;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      flex: 1 1 150px;
+      min-width: 150px;
+    }
+    .search-bar button {
+      padding: 10px 20px;
+      background-color: #d32f2f;
+      border: none;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background-color 0.3s ease;
+      flex: 0 0 auto;
+    }
+    .search-bar button:hover,
+    .search-bar button:focus {
+      background-color: #9a0000;
+      outline: none;
+    }
+
+    /* Donor list grid */
+    #donorList {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+      min-height: 200px;
+    }
+
+    /* Donor card */
+    .donor-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgb(0 0 0 / 0.1);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+    .donor-card:hover,
+    .donor-card:focus-within {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 24px rgb(0 0 0 / 0.15);
+      outline: none;
+    }
+    .donor-card .name {
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: #b71c1c;
+      margin-bottom: 8px;
+    }
+    .donor-card .blood-group,
+    .donor-card .location {
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    /* Loader style */
+    .loader {
+      color: #d32f2f;
+      font-size: 1.3rem;
+      text-align: center;
+      grid-column: 1 / -1;
+      padding: 60px 0;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #333;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.95rem;
+      box-shadow: 0 -4px 8px rgb(0 0 0 / 0.2);
+    }
+    footer a {
+      color: #d32f2f;
+      font-weight: 600;
+      margin: 0 12px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    footer a:hover,
+    footer a:focus {
+      color: #9a0000;
+      outline: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      nav .container {
+        gap: 15px;
+      }
+      h2.section-title {
+        font-size: 2rem;
+        margin: 40px 0 25px;
+      }
+      #donorList {
+        gap: 20px;
+      }
+      .search-bar {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Hospital Blood Donation Center</h1>
+    <nav>
+      <div class="container" role="navigation" aria-label="Primary Navigation">
+        <a href="#donors" tabindex="0">Available Donors</a>
+        <a href="/bloodbank" tabindex="0">Add Blood Bank</a>
+        <a href="/camps" tabindex="0">Add Blood Camp</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container" role="main">
+    <section id="donors" tabindex="-1">
+      <h2 class="section-title">Available Donors</h2>
+
+      <form id="searchForm" class="search-bar" aria-label="Filter donors">
+        <input
+          type="text"
+          id="searchCity"
+          placeholder="Search by city"
+          aria-label="Search donors by city"
+        />
+        <select id="searchBloodGroup" aria-label="Filter donors by blood group">
+          <option value="">All Blood Groups</option>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+        </select>
+        <button type="submit">Search</button>
+      </form>
+
+      <div id="donorList" class="loader">Loading available donors...</div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Hospital Blood Donation Center. All rights reserved.</p>
+    <p>
+      <a href="#contact">Contact Us</a> |
+      <a href="#privacy">Privacy Policy</a>
+    </p>
+  </footer>
+
+  <script>
+    let donorsData = [];
+
+    // Fetch donor data from backend
+    function renderDonors(filteredDonors) {
+      const donorListDiv = document.getElementById("donorList");
+      if (filteredDonors.length > 0) {
+        donorListDiv.classList.remove("loader");
+        donorListDiv.innerHTML = filteredDonors
+          .map(
+            (donor) => `
+          <div class="donor-card" tabindex="0">
+            <div class="name">${donor.name}</div>
+            <div class="blood-group">Blood Group: ${donor.bloodGroup}</div>
+            <div class="location">City: ${donor.location || "N/A"}</div>
+          </div>
+        `
+          )
+          .join("");
+      } else {
+        donorListDiv.innerHTML = "No donors available at the moment.";
+      }
+    }
+
+    fetch("http://localhost:5000/donors")
+      .then((response) => response.json())
+      .then((data) => {
+        donorsData = data;
+        renderDonors(donorsData);
+      })
+      .catch((error) => {
+        const donorListDiv = document.getElementById("donorList");
+        donorListDiv.innerHTML = "Failed to load donor data.";
+        donorListDiv.classList.remove("loader");
+        console.error("Error fetching donor data: ", error);
+      });
+
+    // Search form handling
+    document.getElementById("searchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const city = document.getElementById("searchCity").value.trim().toLowerCase();
+      const bloodGroup = document.getElementById("searchBloodGroup").value;
+
+      const filtered = donorsData.filter((donor) => {
+        const matchesCity = city
+          ? donor.location && donor.location.toLowerCase().includes(city)
+          : true;
+        const matchesBloodGroup = bloodGroup ? donor.bloodGroup === bloodGroup : true;
+        return matchesCity && matchesBloodGroup;
+      });
+
+      renderDonors(filtered);
+    });
+  </script>
+</body>
+</html>

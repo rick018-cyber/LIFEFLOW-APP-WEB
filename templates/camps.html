@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Add Donation Camp</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Open+Sans&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Reset */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Open Sans", sans-serif;
+      background-color: #f7f9fb;
+      color: #333;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 40px 15px;
+    }
+
+    /* Container */
+    .container {
+      background: #fff;
+      max-width: 480px;
+      width: 100%;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgb(0 0 0 / 0.1);
+      text-align: center;
+    }
+
+    h2 {
+      font-family: "Montserrat", sans-serif;
+      color: #d32f2f;
+      font-weight: 700;
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+    }
+
+    form {
+      text-align: left;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #555;
+      font-size: 1rem;
+      user-select: none;
+    }
+
+    input[type="text"],
+    input[type="date"] {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1.8px solid #ddd;
+      transition: border-color 0.3s ease;
+      font-family: "Open Sans", sans-serif;
+      outline-offset: 2px;
+    }
+
+    input[type="text"]:focus,
+    input[type="date"]:focus {
+      border-color: #d32f2f;
+      outline: none;
+      box-shadow: 0 0 6px rgba(211, 47, 47, 0.3);
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      background-color: #d32f2f;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      font-family: "Montserrat", sans-serif;
+    }
+
+    button[type="submit"]:hover,
+    button[type="submit"]:focus {
+      background-color: #9a0000;
+      box-shadow: 0 4px 14px rgba(154, 0, 0, 0.5);
+      outline: none;
+    }
+
+    .message {
+      margin-top: 25px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #d32f2f;
+      min-height: 1.4em;
+      text-align: center;
+      user-select: none;
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        padding: 30px 20px;
+      }
+
+      h2 {
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main" aria-labelledby="formTitle">
+    <h2 id="formTitle">Add Donation Camp</h2>
+    <form id="addDonationCampForm" novalidate>
+      <div class="form-group">
+        <label for="name">Camp Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Enter camp name"
+          required
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="location">Location</label>
+        <input
+          type="text"
+          id="location"
+          name="location"
+          placeholder="Enter location"
+          required
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="contact">Contact Number</label>
+        <input
+          type="text"
+          id="contact"
+          name="contact"
+          placeholder="Enter contact number"
+          required
+          autocomplete="off"
+          pattern="[\d\s\-\+\(\)]{7,15}"
+          title="Please enter a valid phone number"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="date">Date</label>
+        <input type="date" id="date" name="date" required />
+      </div>
+
+      <button type="submit">Add Donation Camp</button>
+    </form>
+
+    <div class="message" id="message" role="alert" aria-live="polite"></div>
+  </div>
+
+  <script>
+    // Submit form data to Flask backend
+    document
+      .getElementById("addDonationCampForm")
+      .addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const formData = {
+          name: document.getElementById("name").value.trim(),
+          location: document.getElementById("location").value.trim(),
+          contact: document.getElementById("contact").value.trim(),
+          date: document.getElementById("date").value,
+        };
+
+        // Basic front-end validation
+        if (!formData.name || !formData.location || !formData.contact || !formData.date) {
+          document.getElementById("message").innerText =
+            "Please fill out all required fields correctly.";
+          return;
+        }
+
+        fetch("/camps", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.success) {
+              document.getElementById("message").innerText =
+                "Donation camp added successfully!";
+              this.reset();
+            } else {
+              document.getElementById("message").innerText =
+                "Failed to add donation camp. Please try again.";
+            }
+          })
+          .catch((error) => {
+            console.error("Error:", error);
+            document.getElementById("message").innerText =
+              "An error occurred. Please try again.";
+          });
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LifeFlow - Blood Donation</title>
+  <style>
+    /* Reset & base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f7f9fb;
+      color: #333;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a {
+      text-decoration: none;
+      color: #d32f2f;
+      transition: color 0.3s ease;
+    }
+    a:hover, a:focus {
+      color: #9a0000;
+      outline: none;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      background-color: #d32f2f;
+      color: white;
+      padding: 30px 0;
+      text-align: center;
+      box-shadow: 0 4px 8px rgb(211 47 47 / 0.3);
+    }
+    header h1 {
+      margin: 0;
+      font-weight: 700;
+      font-size: 2.8rem;
+      letter-spacing: 1px;
+      font-family: 'Montserrat', sans-serif;
+    }
+    header p {
+      margin: 8px 0 0;
+      font-size: 1.2rem;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    /* Navigation */
+    nav {
+      background-color: #fff;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav .container {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 15px 0;
+    }
+    nav a {
+      font-weight: 600;
+      font-size: 1rem;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      border-radius: 4px;
+      color: #d32f2f;
+      border: 2px solid transparent;
+    }
+    nav a:hover, nav a:focus {
+      background-color: #d32f2f;
+      color: #fff;
+      border-color: #b71c1c;
+    }
+
+    /* Section Titles */
+    .section-title {
+      font-size: 2.5rem;
+      color: #d32f2f;
+      text-align: center;
+      margin: 60px 0 30px;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    /* About Section */
+    #about p {
+      max-width: 700px;
+      margin: 0 auto 40px auto;
+      font-size: 1.1rem;
+      color: #555;
+      text-align: center;
+    }
+
+    /* Cards layout for Why Donate section */
+    #benefits .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgb(0 0 0 / 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.3s ease;
+    }
+    .card:hover, .card:focus-within {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 24px rgb(0 0 0 / 0.15);
+      outline: none;
+    }
+    .card img {
+      width: 100%;
+      max-width: 180px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      object-fit: cover;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+    }
+    .card h3 {
+      margin: 0 0 15px;
+      color: #b71c1c;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .card p {
+      color: #444;
+      font-size: 1rem;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* Donor Count */
+    #donor-count {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+      max-width: 320px;
+      margin: 0 auto 70px;
+      padding: 40px 30px;
+      text-align: center;
+    }
+    #donor-count h3 {
+      font-size: 2rem;
+      color: #d32f2f;
+      margin-bottom: 15px;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+    }
+    #donor-count p {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #555;
+    }
+
+    /* Appointment Form */
+    #appointment form {
+      max-width: 500px;
+      margin: 0 auto 80px;
+      background: #fff;
+      padding: 30px 35px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgb(0 0 0 / 0.1);
+    }
+    #appointment form input,
+    #appointment form textarea {
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      border: 1.5px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      font-family: inherit;
+      resize: vertical;
+    }
+    #appointment form input:focus,
+    #appointment form textarea:focus {
+      border-color: #d32f2f;
+      outline: none;
+      box-shadow: 0 0 6px #f44336aa;
+      background: #fff;
+    }
+    #appointment form button {
+      width: 100%;
+      background-color: #d32f2f;
+      border: none;
+      color: white;
+      font-weight: 700;
+      padding: 15px 0;
+      font-size: 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 1px;
+    }
+    #appointment form button:hover,
+    #appointment form button:focus {
+      background-color: #b71c1c;
+      outline: none;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #222;
+      color: #ccc;
+      padding: 30px 20px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+    footer a {
+      color: #d32f2f;
+      font-weight: 600;
+    }
+    footer a:hover, footer a:focus {
+      color: #9a0000;
+      outline: none;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      nav .container {
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+      .section-title {
+        font-size: 2rem;
+        margin: 40px 0 25px;
+      }
+      #appointment form {
+        padding: 25px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <h1>LifeFlow - ADMIN WEBSITE</h1>
+    <p>Donate Blood, Save Lives</p>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container" role="navigation" aria-label="Primary Navigation">
+      <a href="#about" tabindex="0">About Blood Donation</a>
+      <a href="#benefits" tabindex="0">Why Donate</a>
+      <a href="#donor-count" tabindex="0">Total Donors</a>
+      <a href="#appointment" tabindex="0">Book Appointment</a>
+      <a href="/Hospital" tabindex="0">Available Donors</a>
+      <a href="/BloodReq" tabindex="0">Blood Requirement</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container" role="main">
+    <!-- About Blood Donation Section -->
+    <section id="about" tabindex="-1">
+      <h2 class="section-title">About Blood Donation</h2>
+      <p>Blood donation is a vital part of healthcare. Your blood donation can save lives and improve the health of countless patients.</p>
+    </section>
+
+    <!-- Why Donate Blood? Section -->
+    <section id="benefits" tabindex="-1">
+      <h2 class="section-title">Why Donate Blood?</h2>
+      <div class="cards">
+        <article class="card" tabindex="0" aria-label="Save Lives">
+          <img src="https://c8.alamy.com/comp/M80KRN/donate-blood-save-life-medical-and-healthcare-concept-M80KRN.jpg" alt="Donate blood and save lives" />
+          <h3>Save Lives</h3>
+          <p>Your donation helps save lives in emergencies, surgeries, and chronic illnesses.</p>
+        </article>
+        <article class="card" tabindex="0" aria-label="Health Benefits">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXateKdJEdU44AKWjyKhHxp9PGCemfXBrqhw&s" alt="Health benefits of donating blood" />
+          <h3>Health Benefits</h3>
+          <p>Donating blood can improve your cardiovascular health and reduce the risk of certain diseases.</p>
+        </article>
+        <article class="card" tabindex="0" aria-label="Support Your Community">
+          <img src="https://scontent.fccu27-1.fna.fbcdn.net/v/t39.30808-6/506037952_1146931837462887_3375614212918937048_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_ohc=VFRnSk3u6NsQ7kNvwEq9kDd&_nc_oc=AdnBloANgiEz6qDm6kfTnOnN67809RMKUmnwss3PwfERh9cLqy5pzmfz3CfmXfMqvX7Z7Y8Z4Lq4o3Xy6QNowo_k&_nc_zt=23&_nc_ht=scontent.fccu27-1.fna&_nc_gid=FPsj7FAYyhR_KXzTr6_60A&oh=00_AfW1_KZ65FVIo3m7I7PQT8HjV_BzRculYMqoRHtePeb_PA&oe=68A1B5B7" alt="Community supporting blood donation" />
+          <h3>Support Your Community</h3>
+          <p>By donating, you help keep your community strong and prepared for medical emergencies.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Donor Count Section -->
+    <section id="donor-count" tabindex="-1" aria-live="polite">
+      <h2 class="section-title">Total Donors Registered</h2>
+      <div>
+        <h3>Registered Donors</h3>
+        <p id="donor-count-display" aria-live="polite">Loading...</p>
+      </div>
+    </section>
+
+    <!-- Appointment Form -->
+    <section id="appointment" tabindex="-1">
+      <h2 class="section-title">Book an Appointment to Donate Blood</h2>
+      <form class="appointment-form" aria-label="Blood donation appointment form">
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required aria-required="true" />
+        <input type="email" id="email" name="email" placeholder="Enter your email address" required aria-required="true" />
+        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required aria-required="true" />
+        <textarea id="message" name="message" rows="4" placeholder="Additional message (optional)"></textarea>
+        <button type="submit">Book My Appointment</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>&copy; 2025 LifeFlow. All Rights Reserved.</p>
+    <p>Contact us at: <a href="mailto:info@lifeflow.com">info@lifeflow.com</a></p>
+  </footer>
+
+  <script>
+    async function fetchDonorCount() {
+  try {
+    const response = await fetch('/donors');
+    const data = await response.json();
+
+    if (Array.isArray(data)) {
+      document.getElementById('donor-count-display').innerText = `Total Donors: ${data.length}`;
+    } else {
+      document.getElementById('donor-count-display').innerText = 'Could not retrieve donor count.';
+    }
+  } catch (error) {
+    console.error('Error fetching donor count:', error);
+    document.getElementById('donor-count-display').innerText = 'Failed to load donor count.';
+  }
+}
+
+    // Prevent form submission for demo (you can remove this in production)
+    document.querySelector('.appointment-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you for booking your appointment! We will contact you soon.');
+      e.target.reset();
+    });
+
+    window.onload = fetchDonorCount;
+  </script>
+</body>
+</html>

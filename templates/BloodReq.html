@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blood Request Form</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Open+Sans&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: "Open Sans", sans-serif;
+      background-color: #f7f9fb;
+      margin: 0; padding: 0;
+      min-height: 100vh;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      max-width: 600px;
+      width: 90%;
+    }
+    h2 {
+      font-family: "Montserrat", sans-serif;
+      color: #d32f2f;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: 600;
+      color: #333;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+    textarea {
+      min-height: 80px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      background-color: #d32f2f;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #9a0000;
+    }
+    .message {
+      margin-top: 15px;
+      text-align: center;
+      font-weight: 600;
+      color: green;
+    }
+    .message.error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <h2>Blood Request Form</h2>
+    <form id="bloodRequestForm">
+      <label for="patientName">Patient Name</label>
+      <input type="text" id="patientName" name="patientName" required />
+
+      <label for="patientAge">Patient Age</label>
+      <input type="number" id="patientAge" name="patientAge" min="0" required />
+
+      <label for="gender">Gender</label>
+      <select id="gender" name="gender" required>
+        <option value="">Select Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+
+      <label for="patientMobile">Patient Mobile</label>
+      <input type="tel" id="patientMobile" name="patientMobile" pattern="[0-9]{10}" title="Enter 10 digit phone number" />
+
+      <label for="bloodGroup">Blood Group</label>
+      <select id="bloodGroup" name="bloodGroup" required>
+        <option value="" disabled selected>Select blood group</option>
+        <option value="A+">A+</option>
+        <option value="A-">A-</option>
+        <option value="B+">B+</option>
+        <option value="B-">B-</option>
+        <option value="O+">O+</option>
+        <option value="O-">O-</option>
+        <option value="AB+">AB+</option>
+        <option value="AB-">AB-</option>
+      </select>
+
+      <label for="bloodType">Blood Type</label>
+      <select id="bloodType" name="bloodType" required>
+        <option value="" disabled selected>Select blood type</option>
+        <option value="Whole Blood">Whole Blood</option>
+        <option value="Plasma">Plasma</option>
+        <option value="Platelets">Platelets</option>
+        <option value="Red Cells">Red Cells</option>
+      </select>
+
+      <label for="unitsRequired">Units Required</label>
+      <input type="number" id="unitsRequired" name="unitsRequired" required min="1" />
+
+      <label for="status">Status</label>
+      <select id="status" name="status" required>
+        <option value="" disabled selected>Select status</option>
+        <option value="Urgent">Urgent</option>
+        <option value="Normal">Normal</option>
+      </select>
+
+      <label for="hospital">Hospital</label>
+      <input type="text" id="hospital" name="hospital" />
+
+      <label for="city">Hospital Location</label>
+      <input type="text" id="city" name="city" required />
+
+      <label for="state">State</label>
+      <input type="text" id="state" name="state" required />
+
+      <label for="district">City</label>
+      <input type="text" id="district" name="district" />
+
+      <label for="additionalDetails">Additional Details</label>
+      <textarea id="additionalDetails" name="additionalDetails"></textarea>
+
+      <button type="submit">Submit Request</button>
+    </form>
+    <div class="message" id="formMessage"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('bloodRequestForm');
+    const messageEl = document.getElementById('formMessage');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const data = {
+        patientName: form.patientName.value,
+        patientAge: form.patientAge.value,
+        patientMobile: form.patientMobile.value,
+        gender: form.gender.value,
+        bloodGroup: form.bloodGroup.value,
+        bloodType: form.bloodType.value,
+        unitsRequired: form.unitsRequired.value,
+        status: form.status.value,
+        hospital: form.hospital.value,
+        state: form.state.value,
+        city: form.city.value,
+        district: form.district.value,
+        additionalDetails: form.additionalDetails.value,
+        timestamp: new Date().toISOString()
+      };
+
+      try {
+        const response = await fetch('/bloodRequirements', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          messageEl.textContent = 'Blood request submitted successfully!';
+          messageEl.classList.remove('error');
+          form.reset();
+        } else {
+          messageEl.textContent = result.message || 'Failed to submit blood request. Please try again.';
+          messageEl.classList.add('error');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        messageEl.textContent = 'An error occurred. Please try again.';
+        messageEl.classList.add('error');
+      }
+    });
+  </script>
+</body>
+</html>
